@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>صحتك أمانة يا حاجة أمينة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: #f0f4f8;
+      }
+      .hero-gradient {
+        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      }
+      .nav-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .nav-card:hover {
+        transform: translateY(-10px);
+      }
+    </style>
+  </head>
+  <body class="text-slate-800">
+    <header class="hero-gradient text-white py-20 px-4 text-center shadow-2xl">
+      <h1 class="text-5xl md:text-6xl font-black mb-6">
+        موسوعة الصحة المتكاملة
+      </h1>
+      <p class="text-xl md:text-2xl opacity-80 max-w-2xl mx-auto font-light">
+        دليلك الشامل للعلاجات الطبيعية والنظم الغذائية الصحيحة تحت سقف واحد.
+      </p>
+    </header>
+
+    <main class="container mx-auto px-4 -mt-16 pb-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <a
+          href="marara.html"
+          class="nav-card block bg-white rounded-[2.5rem] p-8 shadow-xl border-b-8 border-emerald-500 overflow-hidden relative group"
+        >
+          <div
+            class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform text-8xl"
+          >
+            🥗
+          </div>
+          <h2 class="text-3xl font-black text-emerald-700 mb-4">
+            دليل المرارة والكلى
+          </h2>
+          <p class="text-gray-600 mb-6 font-bold leading-relaxed">
+            كل ما يخص نظام "الحاجة أمينة" الغذائي، الممنوعات والمسموحات، وجدول
+            الوجبات الأسبوعي.
+          </p>
+          <span
+            class="inline-block bg-emerald-100 text-emerald-700 px-6 py-2 rounded-full font-bold text-lg italic"
+            >دخول الدليل ←</span
+          >
+        </a>
+
+        <a
+          href="black_seed.html"
+          class="nav-card block bg-white rounded-[2.5rem] p-8 shadow-xl border-b-8 border-slate-900 overflow-hidden relative group"
+        >
+          <div
+            class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform text-8xl"
+          >
+            🌿
+          </div>
+          <h2 class="text-3xl font-black text-slate-800 mb-4">
+            موسوعة حبة البركة
+          </h2>
+          <p class="text-gray-600 mb-6 font-bold leading-relaxed">
+            أسرار الحبة السوداء من منظور علم العقاقير، طرق التحضير، والفوائد
+            العلاجية المثبتة.
+          </p>
+          <span
+            class="inline-block bg-slate-200 text-slate-800 px-6 py-2 rounded-full font-bold text-lg italic"
+            >دخول الموسوعة ←</span
+          >
+        </a>
+      </div>
+    </main>
+
+    <footer class="text-center text-slate-500 py-10 font-bold italic">
+      تم الإنشاء بواسطة محمود حمدي - 2026
+    </footer>
+  </body>
+</html>

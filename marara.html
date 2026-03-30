@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>صحتك أمانة يا حاجة أمينة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        scroll-behavior: smooth;
+        background-color: #f8fafc;
+        background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+      .gradient-header {
+        background: linear-gradient(135deg, #059669 0%, #2563eb 100%);
+      }
+      .section-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border: 1px solid #f1f5f9;
+      }
+      .section-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+      .forbidden-badge {
+        background-color: #fee2e2;
+        color: #991b1b;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-weight: bold;
+        font-size: 0.875rem;
+      }
+      .allowed-badge {
+        background-color: #dcfce7;
+        color: #166534;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-weight: bold;
+        font-size: 0.875rem;
+      }
+
+      /* تنسيق الجدول ليكون مريح للعين */
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 1rem;
+        overflow: hidden;
+      }
+      th {
+        background-color: #2563eb;
+        color: white;
+        padding: 1.25rem;
+        font-weight: 800;
+      }
+      td {
+        padding: 1.25rem;
+        border-bottom: 1px solid #e2e8f0;
+        border-left: 1px solid #e2e8f0;
+        background: white;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      td:first-child {
+        font-weight: 800;
+        color: #1e40af;
+        background-color: #eff6ff;
+      }
+    </style>
+  </head>
+  <body class="text-slate-900 text-lg md:text-xl leading-relaxed">
+    <nav
+      class="bg-white/95 sticky top-0 z-50 backdrop-blur-lg shadow-md border-b border-green-100"
+    >
+      <div
+        class="container mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <a href="index.html" class="font-black text-emerald-700">🏠 الرئيسية</a>
+        <div
+          class="flex flex-wrap justify-center gap-3 md:gap-6 font-bold text-xs md:text-sm"
+        >
+          <a href="#forbidden" class="text-red-600">الممنوعات</a>
+          <a href="#allowed" class="text-emerald-600">المسموحات</a>
+          <a href="#weekly-plan" class="text-blue-600">الجدول</a>
+        </div>
+      </div>
+    </nav>
+
+    <header
+      class="gradient-header text-white py-16 md:py-24 px-4 shadow-2xl text-center relative overflow-hidden"
+    >
+      <div class="absolute inset-0 opacity-10">
+        <svg width="100%" height="100%">
+          <pattern
+            id="grid"
+            width="40"
+            height="40"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M 40 0 L 0 0 0 40"
+              fill="none"
+              stroke="white"
+              stroke-width="1"
+            />
+          </pattern>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+      </div>
+      <div class="relative z-10">
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+          صحتك أمانة يا حاجة أمينة ❤️
+        </h1>
+        <p
+          class="text-xl md:text-3xl font-light max-w-4xl mx-auto opacity-95 leading-relaxed"
+        >
+          دليلك الصحي الشامل لإدارة حصوات المرارة، أملاح الكلى، وحمض اليوريك
+          بذكاء وأمان.
+        </p>
+      </div>
+    </header>
+
+    <nav
+      class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg shadow-md border-b border-green-100"
+    >
+      <div class="container mx-auto px-4 py-4">
+        <div
+          class="flex flex-wrap justify-center gap-3 md:gap-6 font-bold text-sm md:text-lg"
+        >
+          <a
+            href="#forbidden"
+            class="text-red-600 hover:bg-red-50 px-4 py-2 rounded-xl transition"
+            >الممنوعات 🚫</a
+          >
+          <a
+            href="#allowed"
+            class="text-emerald-600 hover:bg-emerald-50 px-4 py-2 rounded-xl transition"
+            >المسموحات ✅</a
+          >
+          <a
+            href="#fasting"
+            class="text-indigo-600 hover:bg-indigo-50 px-4 py-2 rounded-xl transition"
+            >الصيام والتمر 🌙</a
+          >
+          <a
+            href="#sweets"
+            class="text-pink-600 hover:bg-pink-50 px-4 py-2 rounded-xl transition"
+            >الحلويات 🍰</a
+          >
+          <a
+            href="#weekly-plan"
+            class="text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-xl transition"
+            >الجدول الأسبوعي 📅</a
+          >
+          <a
+            href="#cooking"
+            class="text-orange-600 hover:bg-orange-50 px-4 py-2 rounded-xl transition"
+            >أسرار المطبخ 🍳</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-16 space-y-24">
+      <section id="forbidden">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-6xl font-black text-red-600 mb-6 italic">
+            قائمة المحظورات الشاملة 🚫
+          </h2>
+          <div class="h-2 w-40 bg-red-200 mx-auto rounded-full"></div>
+          <p class="mt-6 text-gray-600 font-bold text-2xl">
+            يا حاجة أمينة، الأصناف دي هي "العدو الأول" للمرارة والكلى حالياً.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="section-card border-t-8 border-red-500">
+            <h3 class="text-3xl font-black text-red-700 mb-8 border-b pb-4">
+              عشان المرارة ترتاح 🧘‍♀️
+            </h3>
+            <ul class="space-y-6">
+              <li class="flex flex-col">
+                <span class="font-extrabold text-red-600"
+                  >🥩 اللحوم عالية الدهون:</span
+                >
+                <span class="text-gray-700"
+                  >الضأن، الكوارع، اللحوم الملبسة، لية الخروف، حلويات المذبح
+                  (مخ، كبدة، كلاوي، طحال).</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-red-600"
+                  >🍟 المقليات بالزيت:</span
+                >
+                <span class="text-gray-700"
+                  >البطاطس المقلية، الطعمية، الباذنجان المقلي، الدجاج البروستد،
+                  السمبوسة.</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-red-600"
+                  >🧈 الدهون المصنعة:</span
+                >
+                <span class="text-gray-700"
+                  >السمن الصناعي (المهدرج)، الزبدة الفلاحي، القشطة، كريمة
+                  الطبخ.</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-red-600"
+                  >🧀 الألبان الدسمة:</span
+                >
+                <span class="text-gray-700"
+                  >الحليب كامل الدسم، الجبن الرومي، الجبن الشيدر، الآيس
+                  كريم.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-card border-t-8 border-orange-500">
+            <h3 class="text-3xl font-black text-orange-700 mb-8 border-b pb-4">
+              أملاح الأوكسالات 💎
+            </h3>
+            <ul class="space-y-6">
+              <li class="flex flex-col">
+                <span class="font-extrabold text-orange-600"
+                  >🥦 خضروات الأوكسالات:</span
+                >
+                <span class="text-gray-700"
+                  >السبانخ، السلق، البنجر، البامية، البطاطا الحلوة.</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-orange-600"
+                  >🥜 المكسرات والتسالي:</span
+                >
+                <span class="text-gray-700"
+                  >الفول السوداني، اللوز، الكاجو، السمسم، الطحينة (خطر جداً على
+                  الكلى).</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-orange-600"
+                  >☕ مشروبات ممنوعة:</span
+                >
+                <span class="text-gray-700"
+                  >الكاكاو، الشوكولاتة، الشاي الثقيل جداً، الكركديه
+                  المركز.</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-orange-600"
+                  >🍓 فواكه محظورة:</span
+                >
+                <span class="text-gray-700"
+                  >الفراولة، التين، المانجو (تحتوي على نسب عالية من
+                  الأملاح).</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-card border-t-8 border-purple-500">
+            <h3 class="text-3xl font-black text-purple-700 mb-8 border-b pb-4">
+              حمض اليوريك 🍖
+            </h3>
+            <ul class="space-y-6">
+              <li class="flex flex-col">
+                <span class="font-extrabold text-purple-600"
+                  >🫘 البقوليات:</span
+                >
+                <span class="text-gray-700"
+                  >"الفول بقشره" ممنوع تماماً. القشور ترهق الكلى وتتعب
+                  المرارة.</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-purple-600"
+                  >🐟 أسماك مملحة:</span
+                >
+                <span class="text-gray-700"
+                  >الرنجة، الفسيخ، السردين المعلب، الأنشوجة، الماكريل.</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-purple-600">🌭 المصنعات:</span>
+                <span class="text-gray-700"
+                  >اللانشون، السجق، البسطرمة، مكعبات مرقة الدجاج الجاهزة.</span
+                >
+              </li>
+              <li class="flex flex-col">
+                <span class="font-extrabold text-purple-600">🍅 التسبيك:</span>
+                <span class="text-gray-700"
+                  >الصلصة المسبكة جداً، المخللات، والأكل مفرط الملوحة.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="allowed"
+        class="bg-emerald-700 rounded-[3.5rem] p-10 md:p-20 text-white shadow-2xl relative overflow-hidden"
+      >
+        <div class="relative z-10">
+          <h2 class="text-4xl md:text-6xl font-black mb-16 text-center italic">
+            القائمة الخضراء (كُلي وأنتي مطمنة) ✅
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div
+              class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border border-white/20"
+            >
+              <h4
+                class="text-3xl font-extrabold mb-6 border-b border-white/30 pb-4"
+              >
+                🥖 النشويات
+              </h4>
+              <ul class="space-y-3 text-xl font-medium">
+                <li>• أرز أبيض مسلوق</li>
+                <li>• مكرونة مسلوقة (بدون سمن)</li>
+                <li>• خبز أبيض (فينو أو شامي)</li>
+                <li>• شعير (مدر للبول وممتاز)</li>
+                <li>• شوفان وبليلة قمح</li>
+                <li>• بطاطس مسلوقة ومهروسة</li>
+                <li>• ذرة مسلوقة</li>
+              </ul>
+            </div>
+            <div
+              class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border border-white/20"
+            >
+              <h4
+                class="text-3xl font-extrabold mb-6 border-b border-white/30 pb-4"
+              >
+                🍗 البروتينات
+              </h4>
+              <ul class="space-y-3 text-xl font-medium">
+                <li>• بياض البيض (المصدر الأنقى)</li>
+                <li>• صدور دجاج (بدون جلد)</li>
+                <li>• أرانب مسلوقة (خفيفة جداً)</li>
+                <li>• سمك بلطي مشوي</li>
+                <li>• سمك قشر بياض مشوي</li>
+                <li>• جبنة قريش (بدون ملح)</li>
+                <li>• زبادي ورايب منزوع الدسم</li>
+              </ul>
+            </div>
+            <div
+              class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border border-white/20"
+            >
+              <h4
+                class="text-3xl font-extrabold mb-6 border-b border-white/30 pb-4"
+              >
+                🥦 الخضار والفاكهة
+              </h4>
+              <ul class="space-y-3 text-xl font-medium">
+                <li>• كوسة (مقشرة ومسلوقة)</li>
+                <li>• جزر (مسلوق)</li>
+                <li>• خيار وخس (منزوع القشر)</li>
+                <li>• فلفل رومي بارد</li>
+                <li>• تفاح (بدون قشر)</li>
+                <li>• موز وكمثرى وعنب</li>
+                <li>• بطيخ وشمام (مدرين للموية)</li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="mt-16 bg-yellow-400 text-emerald-900 p-8 rounded-3xl font-black text-center text-2xl shadow-xl animate-pulse"
+          >
+            ⚠️ تذكير هام جداً: الفول لازم يكون "بدون قشر" (فول مدشوش أو مهروس
+            ومصفي جيداً).
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="fasting"
+        class="bg-indigo-50 rounded-[3.5rem] p-10 md:p-20 border-4 border-indigo-200 shadow-xl"
+      >
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-6xl font-black text-indigo-900 mb-4">
+            دليل الصيام والتمر الآمن 🌙
+          </h2>
+          <p class="text-indigo-700 text-2xl font-bold">
+            يا حاجة أمينة، الصيام ممكن بس بذكاء عشان الكلى ما تنشفش.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div class="section-card border-r-8 border-indigo-600 bg-white">
+            <h3 class="text-3xl font-black text-indigo-800 mb-6">
+              🌴 التمر والبلح:
+            </h3>
+            <div class="space-y-4 text-xl">
+              <p class="leading-relaxed">
+                البلح فيه نسبة "أوكسالات متوسطة"، عشان كدة:
+              </p>
+              <ul class="list-disc pr-6 space-y-3 font-bold text-gray-700">
+                <li>مسموح بـ <b>3 تمرات فقط</b> في اليوم كحد أقصى.</li>
+                <li class="text-emerald-700">
+                  السر الصحي: كلي التمر مع <b>كوب لبن رايب منزوع الدسم</b> أو
+                  قطعة جبنة قريش.
+                </li>
+                <li class="bg-emerald-50 p-3 rounded-lg text-sm">
+                  التفسير العلمي: الكالسيوم في الألبان بيمسك في أوكسالات التمر
+                  في المعدة، وبيمنعها توصل للكلى وتعمل حصوات.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section-card border-r-8 border-blue-600 bg-white">
+            <h3 class="text-3xl font-black text-blue-800 mb-6">
+              💧 قواعد الصيام الآمن:
+            </h3>
+            <div class="space-y-4 text-xl">
+              <ul class="space-y-4 font-bold text-gray-700">
+                <li class="flex items-start gap-3">
+                  <span>✅</span> <b>خطة الـ 12 كوب:</b> اشربي كوب مية كل ساعة
+                  من الفطار لحد السحور بانتظام.
+                </li>
+                <li class="flex items-start gap-3">
+                  <span>✅</span> <b>السحور الذكي:</b> لازم يكون فيه (جبنة قريش،
+                  زبادي لايت، فول بدون قشر). ابعدي عن المقليات عشان العطش.
+                </li>
+                <li class="flex items-start gap-3">
+                  <span>✅</span> <b>تجنب الجفاف:</b> لو لون البول بقى غامق أو
+                  حسيتي بوجع في جنبك اليمين، ده تنبيه إن جسمك محتاج مية فوراً.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="sweets"
+        class="bg-pink-50 rounded-[3.5rem] p-10 md:p-16 border-2 border-pink-200"
+      >
+        <h2
+          class="text-4xl md:text-5xl font-black text-pink-700 text-center mb-12 italic"
+        >
+          الحلويات (ازاي تحلي بقك بأمان؟) 🍰
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div
+            class="bg-white p-8 rounded-3xl shadow-md border-r-8 border-red-500"
+          >
+            <h4 class="text-2xl font-black text-red-600 mb-6">
+              ❌ ابعدي عن "قنابل" السمنة والأملاح:
+            </h4>
+            <ul class="space-y-4 font-bold text-gray-700">
+              <li>
+                • الحلويات الشرقية (كنافة، بسبوسة) مليانة سمن بتهيج المرارة.
+              </li>
+              <li>• الشوكولاتة والكاكاو (ممنوعة تماماً عشان الكلى).</li>
+              <li>• النواعم (كعك، بسكويت، بيتي فور) سمنتها تقيلة جداً.</li>
+              <li>• المياه الغازية (الحاجة الساقعة) بتبوظ توازن الأملاح.</li>
+            </ul>
+          </div>
+          <div
+            class="bg-white p-8 rounded-3xl shadow-md border-r-8 border-emerald-500"
+          >
+            <h4 class="text-2xl font-black text-emerald-600 mb-6">
+              ✅ البدائل الصحية الجميلة:
+            </h4>
+            <ul class="space-y-4 font-bold text-gray-700">
+              <li>• عسل النحل (أفضل تحلية طبيعية).</li>
+              <li>
+                • مهلبية أو أرز بلبن (بشرط: لبن منزوع الدسم وبدون مكسرات).
+              </li>
+              <li>• جيليه الفواكه المسموحة (تفاح أو موز).</li>
+              <li>• تفاح مسلوق (كمبوت) بدون قشر وسكر خفيف.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="weekly-plan">
+        <h2
+          class="text-4xl md:text-6xl font-black text-blue-800 text-center mb-16 italic"
+        >
+          جدول الأسبوع (7 أيام - أكل بيتي مصري) 📅
+        </h2>
+        <div class="overflow-x-auto shadow-2xl rounded-3xl">
+          <table>
+            <thead>
+              <tr>
+                <th>اليوم</th>
+                <th>الإفطار ☕</th>
+                <th>الغداء 🥘</th>
+                <th>العشاء 🌙</th>
+              </tr>
+            </thead>
+            <tbody class="text-lg font-bold">
+              <tr>
+                <td>السبت</td>
+                <td>فول بدون قشر بزيت زيتون + جبنة قريش</td>
+                <td>صدر دجاج مسلوق + كوسة ني في ني + 5 ملاعق أرز</td>
+                <td>بليلة باللبن منزوع الدسم ومعلقة عسل</td>
+              </tr>
+              <tr>
+                <td>الأحد</td>
+                <td>بياض بيضتين مسلوق + خيار مقشر</td>
+                <td>سمك بلطي مشوي + سلطة خس وفلفل رومي + أرز</td>
+                <td>بطاطس مسلوقة ومهروسة بليمون وكمون</td>
+              </tr>
+              <tr>
+                <td>الاثنين</td>
+                <td>جبنة قريش بالنعناع + خبز فينو</td>
+                <td>أرنب مسلوق + مكرونة مسلوقة بصلصة خفيفة</td>
+                <td>زبادي لايت + ثمرة تفاح مقشرة</td>
+              </tr>
+              <tr>
+                <td>الثلاثاء</td>
+                <td>شريحة جبنة بيضاء خفيفة + فلفل رومي</td>
+                <td>فاصوليا خضراء (مسلوقة الأول) + صدر دجاج مسلوق</td>
+                <td>كوب لبن رايب + ثمرة موز</td>
+              </tr>
+              <tr>
+                <td>الأربعاء</td>
+                <td>فول مهروس ومصفي + بياض بيضة</td>
+                <td>سمك قشر بياض مشوي بالليمون + أرز أبيض</td>
+                <td>قطعة جبنة قريش + خيار مقشر</td>
+              </tr>
+              <tr>
+                <td>الخميس</td>
+                <td>شوفان باللبن منزوع الدسم وعسل نحل</td>
+                <td>صدر دجاج مشوي + شوربة خضار (كوسة وجزر فقط)</td>
+                <td>2 حبة بطاطس مسلوقة بالكمون والليمون</td>
+              </tr>
+              <tr>
+                <td>الجمعة</td>
+                <td>جبنة قريش بالطماطم والنعناع + نصف رغيف شامي</td>
+                <td>سمك مشوي + 5 ملاعق أرز صيادية + سلطة خضراء</td>
+                <td>كوب زبادي لايت + ثمرة كمثرى</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p
+          class="text-center mt-10 text-blue-600 font-black text-2xl animate-bounce"
+        >
+          يا حاجة أمينة، شرب المية هو السر.. 12 كوباية يومياً! 💧
+        </p>
+      </section>
+
+      <section id="cooking">
+        <div
+          class="bg-orange-100 rounded-[4rem] p-10 md:p-20 border-4 border-orange-200"
+        >
+          <h2
+            class="text-4xl md:text-6xl font-black text-orange-800 text-center mb-16"
+          >
+            أسرار المطبخ الصحي (تكاتك يا حاجة أمينة) 👨‍🍳
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-xl font-bold">
+            <div class="space-y-8">
+              <div
+                class="bg-white p-8 rounded-3xl shadow-sm border-r-8 border-orange-500"
+              >
+                <p class="text-orange-900 leading-relaxed">
+                  <b>1️⃣ تقنية "ني في ني":</b> بلاش تقلي البصل بالسمن؛ حطي الخضار
+                  مع الصلصة والمية مرة واحدة على النار. ده أريح للمرارة 100 مرة.
+                </p>
+              </div>
+              <div
+                class="bg-white p-8 rounded-3xl shadow-sm border-r-8 border-orange-500"
+              >
+                <p class="text-orange-900 leading-relaxed">
+                  <b>2️⃣ سلق الخضار المزدوج:</b> الفاصوليا والجزر، اسلقيهم نص
+                  سلقة وارمي المية، وبعدين كملي طبخهم. الحركة دي بتخلصك من نص
+                  الأملاح.
+                </p>
+              </div>
+              <div
+                class="bg-white p-8 rounded-3xl shadow-sm border-r-8 border-orange-500"
+              >
+                <p class="text-orange-900 leading-relaxed">
+                  <b>3️⃣ نزع الدسم:</b> جلد الفراخ لازم يترمي قبل الطبخ. والشوربة
+                  حطيها في الثلاجة وشيلي طبقة السمن اللي بتتجمد على الوش.
+                </p>
+              </div>
+            </div>
+            <div class="space-y-8">
+              <div
+                class="bg-white p-8 rounded-3xl shadow-sm border-r-8 border-blue-500"
+              >
+                <p class="text-blue-900 leading-relaxed">
+                  <b>4️⃣ سر الفول الهادئ:</b> انقعي الفول يوم كامل وغيري ميته
+                  كتير، وبعد السوا اضربيه في الخلاط وصفيه من القشور تماماً عشان
+                  كليتك ومرارتك.
+                </p>
+              </div>
+              <div
+                class="bg-white p-8 rounded-3xl shadow-sm border-r-8 border-blue-500"
+              >
+                <p class="text-blue-900 leading-relaxed">
+                  <b>5️⃣ بديل الملح:</b> استخدمي الليمون والكمون والكركم بكثرة.
+                  بيدوا طعم رائع للأكل وبيدوبوا الأملاح.
+                </p>
+              </div>
+              <div
+                class="bg-white p-8 rounded-3xl shadow-sm border-r-8 border-blue-500"
+              >
+                <p class="text-blue-900 leading-relaxed">
+                  <b>6️⃣ الوزن الذكي:</b> لو ناوية تخسي بلاش ريجيم قاسي. نزول
+                  الوزن السريع (أكتر من كيلو ونص في الأسبوع) بيكبر حصوات المرارة
+                  جداً.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="bg-slate-900 text-white py-24 text-center mt-24 relative overflow-hidden"
+    >
+      <div class="relative z-10 px-4">
+        <h3 class="text-5xl font-black mb-8 leading-tight">
+          ألف سلامة عليكي يا حاجة أمينة 🤲
+        </h3>
+        <p class="text-xl opacity-70 italic mb-12 max-w-2xl mx-auto">
+          "صحتك هي أغلى ما تملكين، والالتزام بالأكل الصحي هو نص الطريق للشفاء
+          بإذن الله."
+        </p>
+        <div class="flex justify-center flex-wrap gap-8 text-2xl font-bold">
+          <span class="bg-white/10 px-6 py-3 rounded-2xl border border-white/20"
+            >💧 12 كوب مية</span
+          >
+          <span class="bg-white/10 px-6 py-3 rounded-2xl border border-white/20"
+            >🍳 أكل ني في ني</span
+          >
+          <span class="bg-white/10 px-6 py-3 rounded-2xl border border-white/20"
+            >🚫 بدون قشر</span
+          >
+        </div>
+      </div>
+      <div
+        class="absolute -bottom-20 -left-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute -top-20 -right-20 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"
+      ></div>
+    </footer>
+  </body>
+</html>
